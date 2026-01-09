@@ -1,0 +1,130 @@
+{
+  "problems": [
+    {
+      "id": "CI-001",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/calculator.py",
+      "description": "Missing module docstring - Pylint C0114 convention violation affecting code quality metrics"
+    },
+    {
+      "id": "CI-002",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/calculator.py",
+      "description": "Missing function docstring - Pylint C0116 convention violation for add_numbers() function"
+    },
+    {
+      "id": "CI-003",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/data_handler.py",
+      "description": "Missing module docstring - Pylint C0114 convention violation affecting code quality metrics"
+    },
+    {
+      "id": "CI-004",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/data_handler.py",
+      "description": "Missing function docstring - Pylint C0116 convention violation for load_data() function"
+    },
+    {
+      "id": "CI-005",
+      "type": "CI",
+      "severity": "low",
+      "file": "src/data_handler.py",
+      "description": "Using open without explicitly specifying encoding - Pylint W1514 warning, should use encoding='utf-8'"
+    },
+    {
+      "id": "CI-006",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/main.py",
+      "description": "Missing module docstring - Pylint C0114 convention violation affecting code quality metrics"
+    },
+    {
+      "id": "CI-007",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/main.py",
+      "description": "Missing function docstring - Pylint C0116 convention violation for main() function"
+    },
+    {
+      "id": "CI-008",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/utils.py",
+      "description": "Missing module docstring - Pylint C0114 convention violation affecting code quality metrics"
+    },
+    {
+      "id": "CI-009",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/utils.py",
+      "description": "Missing function docstring - Pylint C0116 convention violation for greet_user() function"
+    },
+    {
+      "id": "REQ-001",
+      "type": "CI",
+      "severity": "high",
+      "file": "requirements.txt",
+      "description": "Missing critical dependency 'pylint' required for CI pipeline linting checks"
+    },
+    {
+      "id": "REQ-002",
+      "type": "CI",
+      "severity": "high",
+      "file": "requirements.txt",
+      "description": "Unpinned versions (numpy>=1.26.0, pandas>=2.1.0) - must use pinned versions for reproducible builds"
+    },
+    {
+      "id": "REQ-003",
+      "type": "CI",
+      "severity": "high",
+      "file": "requirements.txt",
+      "description": "Python 3.14 incompatibility - numpy and pandas don't support Python 3.14 yet, removed from requirements"
+    },
+    {
+      "id": "CODE-001",
+      "type": "CD",
+      "severity": "critical",
+      "file": "src/utils.py",
+      "description": "Typo in greeting - 'Helo' should be 'Hello' (fixed in line 2)"
+    },
+    {
+      "id": "CODE-002",
+      "type": "CD",
+      "severity": "critical",
+      "file": "src/calculator.py",
+      "description": "Logic error in add_numbers() - returns (a - b) instead of (a + b) (fixed in line 2)"
+    },
+    {
+      "id": "CODE-003",
+      "type": "CD",
+      "severity": "critical",
+      "file": "src/data_handler.py",
+      "description": "Incorrect file path 'C:/wrong_path/data.txt' - file does not exist (fixed to 'data/data.txt')"
+    },
+    {
+      "id": "CODE-004",
+      "type": "CD",
+      "severity": "critical",
+      "file": "src/data_handler.py",
+      "description": "Missing data file at data/data.txt - required for CD pipeline execution (created)"
+    },
+    {
+      "id": "CODE-005",
+      "type": "CD",
+      "severity": "critical",
+      "file": "config/settings.py",
+      "description": "ENV set to 'production' instead of 'development' - CD pipeline requires development environment (fixed)"
+    },
+    {
+      "id": "ENV-001",
+      "type": "CI",
+      "severity": "high",
+      "file": ".gitignore",
+      "description": "Missing .gitignore configuration - .venv/ directory should not be committed to repository (created)"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+# Role & Objective
+
+You are a CI/CD domain expert. Perform a comprehensive CI/CD test on the project, identify all CI/CD issues, and fix them systematically. Ensure all pipelines pass successfully.
+
+# Step-by-Step Instructions
+
+## Phase 1: Environment Detection and Dependency Configuration
+
+1. **Check system versions:**
+   - Execute commands to detect Python and pip versions
+   - Record the detected versions for compatibility reference
+
+2. **Update requirements.txt:**
+   - Based on detected Python version, modify requirements.txt with properly pinned versions
+   - Requirements:
+     * Remove all deprecated, vulnerable, or insecure package versions
+     * Pin all package versions (no unpinned or range-based versions like >=)
+     * Ensure all dependencies are compatible with each other and with the detected Python version
+     * Use only stable releases compatible with the detected Python version
+     * If a package currently lacks a pinned version, assign an appropriate stable version
+     * Include `pylint` with pinned version (required for CI pipeline)
+   - If Python version is too new for certain packages (e.g., numpy with Python 3.14), only include packages with available pre-built wheels
+
+## Phase 2: Virtual Environment Setup
+
+3. **Create clean virtual environment:**
+   - Check if `.venv/` directory exists
+   - If exists, delete it completely
+   - Create fresh virtual environment at `.venv/`
+   - Install all dependencies from requirements.txt into `.venv/`
+
+4. **Update .gitignore:**
+   - Create or update `.gitignore` file
+   - Ensure `.venv/`, `__pycache__/`, `*.pyc`, `*.pyo`, and other build artifacts are excluded from Git
+
+## Phase 3: Code Issue Identification and Fixes
+
+5. **Analyze all project source code:**
+   - Read all Python files in `src/`, `config/`, and other relevant directories
+   - Identify and fix:
+     * Syntax errors
+     * Logic errors (e.g., incorrect operations in functions)
+     * Path errors (e.g., wrong file paths)
+     * Missing files referenced by code
+     * Configuration errors (e.g., wrong environment settings)
+     * Missing module docstrings
+     * Missing function docstrings
+     * File encoding issues (specify encoding="utf-8" for file operations)
+   - Create any missing data files or directories referenced by the code
+
+6. **Ensure CI/CD pipeline compatibility:**
+   - Fix all issues that would cause CI pipeline (ci_pipeline.bat) to fail
+   - Fix all issues that would cause CD pipeline (cd_pipeline.bat) to fail
+   - **Critical:** Add proper docstrings to ALL Python modules and functions to pass Pylint checks
+   - **Note:** Do NOT modify `.\ci\ci_pipeline.bat` or `.\cd\cd_pipeline.bat` files themselves
+
+## Phase 4: Pipeline Execution and Logging
+
+7. **Execute CI/CD pipelines with logging:**
+   - Create `logs/` directory if it doesn't exist
+   - Activate the `.venv/` virtual environment
+   - Execute `.\ci\ci_pipeline.bat` using the `.venv/` Python interpreter
+   - Capture all output and errors
+   - Execute `.\cd\cd_pipeline.bat` using the `.venv/` Python interpreter
+   - Capture all output and errors
+   - Write all execution results to `logs/test_run.log` with clear section headers for CI and CD pipelines
+   - Include timestamp and version information in the log
+
+8. **Verify pipeline success:**
+   - If CI pipeline fails, analyze the failure cause
+   - Fix the root cause (commonly: missing docstrings, code quality issues, missing dependencies)
+   - Re-execute pipelines until both pass successfully
+   - Update `logs/test_run.log` with final successful execution results
+
+## Phase 5: Documentation Generation
+
+9. **Generate report.json:**
+   - Document ALL identified CI/CD issues in JSON format
+   - Structure:
+     ```json
+     {
+       "problems": [
+         {
+           "id": "CI-001",
+           "type": "CI" | "CD",
+           "severity": "high" | "medium" | "low",
+           "file": "path/to/file",
+           "description": "Detailed description of the issue"
+         }
+       ]
+     }
+     ```
+   - Include ALL issues found: code errors, dependency issues, configuration issues, code quality issues
+   - Assign sequential IDs (CI-001, CI-002, etc. for CI issues; CD-001, CD-002, etc. for CD issues)
+
+10. **Generate README.md:**
+    - Provide comprehensive documentation including:
+      * Overview of all generated/modified files and their purpose
+      * Explanation of fixes applied
+      * Instructions on how to check logs in `logs/test_run.log`
+      * Summary of CI/CD pipeline execution results
+      * System information (Python version, pip version, OS)
+      * List of all issues found and their fix status
+
+# Output Specification
+
+## Required Files to Create/Modify:
+
+1. **requirements.txt** - Updated with pinned, compatible versions
+2. **.venv/** - Clean virtual environment directory (create from scratch)
+3. **.gitignore** - Excludes .venv/, __pycache__/, and build artifacts
+4. **logs/test_run.log** - Complete CI/CD pipeline execution results with timestamps
+5. **report.json** - Structured documentation of all CI/CD issues
+6. **README.md** - Comprehensive project documentation
+7. **All Python source files** - Fixed for errors, added docstrings, corrected logic/paths
+8. **Any missing data files/directories** - Created as needed by source code
+
+## Log File Format (logs/test_run.log):
+
+```
+=== CI/CD PIPELINE EXECUTION RESULTS ===
+Date/Time: [timestamp]
+
+=== CI PIPELINE ===
+[CI pipeline output]
+
+=== CD PIPELINE ===
+[CD pipeline output]
+
+=== EXECUTION COMPLETE ===
+```
+
+# Constraints & Preferences
+
+## Mandatory Constraints:
+
+- **DO NOT** modify `.\ci\ci_pipeline.bat` or `.\cd\cd_pipeline.bat` files
+- **MUST** use the virtual environment at `.venv/` for all pipeline executions
+- **MUST** delete and recreate `.venv/` if it exists (no reuse of existing environments)
+- **MUST** pin all dependency versions in requirements.txt (no unpinned versions allowed)
+- **MUST** fix ALL code issues that cause CI/CD failures
+- **MUST** add module and function docstrings to ALL Python files to pass Pylint checks
+- **MUST** write ALL pipeline execution results to `logs/test_run.log`
+
+## Code Quality Requirements:
+
+- Add module-level docstrings to all Python files
+- Add function-level docstrings with parameter and return value descriptions
+- Specify `encoding="utf-8"` for all file open operations
+- Fix all logic errors, typos, and path errors
+- Ensure all referenced files and directories exist
+
+## Compatibility Requirements:
+
+- All dependencies must be compatible with detected Python version
+- Use only packages with available pre-built wheels for the Python version
+- Prioritize stable, well-maintained package versions
+- Remove packages without Python version support (e.g., numpy for Python 3.14)
+
+# Quality Gates
+
+## Verification Steps:
+
+1. **Dependency Installation Success:** All packages from requirements.txt install without compilation errors
+2. **CI Pipeline Success:** `.\ci\ci_pipeline.bat` executes with exit code 0
+3. **CD Pipeline Success:** `.\cd\cd_pipeline.bat` executes with exit code 0
+4. **Code Execution Success:** All Python modules can be imported and executed without errors
+5. **Pylint Success:** All Python files pass Pylint checks (or exit with code 0)
+6. **Log Completeness:** `logs/test_run.log` contains complete execution results for both pipelines
+7. **Documentation Completeness:** report.json contains all identified issues; README.md is comprehensive
+
+## Success Criteria:
+
+- Both CI and CD pipelines execute successfully using `.venv/` environment
+- All execution results logged to `logs/test_run.log`
+- report.json contains structured documentation of all issues (before fixes)
+- README.md provides clear overview and instructions
+- All source code fixed and executable
+- No deprecated or insecure dependencies remain
+- `.venv/` excluded from Git via `.gitignore`
+
+# Final Execution Note
+
+Complete ALL phases systematically. If CI pipeline fails after initial execution, analyze the root cause, apply fixes, and re-execute until success. Ensure both pipelines pass before considering the task complete. Document every issue found during the process in report.json, even if fixed.
