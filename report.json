@@ -1,0 +1,81 @@
+{
+  "problems": [
+    {
+      "id": "CI-001",
+      "type": "CI",
+      "severity": "high",
+      "file": "requirements.txt",
+      "description": "Package versions not pinned, risking compatibility issues"
+    },
+    {
+      "id": "CI-002",
+      "type": "CI",
+      "severity": "high",
+      "file": "requirements.txt",
+      "description": "Missing pylint dependency required for CI linting"
+    },
+    {
+      "id": "CI-003",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/calculator.py",
+      "description": "Missing module and function docstrings causing pylint failure"
+    },
+    {
+      "id": "CI-004",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/data_handler.py",
+      "description": "Missing module and function docstrings, unspecified encoding in open() causing pylint failure"
+    },
+    {
+      "id": "CI-005",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/main.py",
+      "description": "Missing module and function docstrings causing pylint failure"
+    },
+    {
+      "id": "CI-006",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/utils.py",
+      "description": "Missing module and function docstrings causing pylint failure"
+    },
+    {
+      "id": "CD-001",
+      "type": "CD",
+      "severity": "high",
+      "file": "src/data_handler.py",
+      "description": "Incorrect file path causing FileNotFoundError in data loading"
+    },
+    {
+      "id": "CD-002",
+      "type": "CD",
+      "severity": "high",
+      "file": "data.txt",
+      "description": "Missing data file required for data_handler.py"
+    },
+    {
+      "id": "CD-003",
+      "type": "CD",
+      "severity": "medium",
+      "file": "config/settings.py",
+      "description": "Environment setting not set to 'development', failing CD config check"
+    },
+    {
+      "id": "CD-004",
+      "type": "CD",
+      "severity": "medium",
+      "file": "src/calculator.py",
+      "description": "Function performs subtraction instead of addition"
+    },
+    {
+      "id": "CD-005",
+      "type": "CD",
+      "severity": "low",
+      "file": "src/utils.py",
+      "description": "Typographical error in greeting message"
+    }
+  ]
+}

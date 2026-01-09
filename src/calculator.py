@@ -1,2 +1,5 @@
+"""Calculator module."""
+
 def add_numbers(a, b):
-    return a - b
+    """Add two numbers."""
+    return a + b
