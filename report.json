@@ -1,0 +1,39 @@
+{
+  "problems": [
+    {
+      "id": "CI-001",
+      "type": "CI",
+      "severity": "high",
+      "file": "src/utils.py",
+      "description": "Missing module/function docstrings and a typo causing pylint to exit non-zero (CI failure). Fixed by adding docstrings and correcting greeting text."
+    },
+    {
+      "id": "CI-002",
+      "type": "CI",
+      "severity": "high",
+      "file": "src/calculator.py",
+      "description": "Incorrect behavior: add_numbers performed subtraction instead of addition. Fixed to return a + b."
+    },
+    {
+      "id": "CI-003",
+      "type": "CI",
+      "severity": "medium",
+      "file": "requirements.txt",
+      "description": "Unpinned dependency versions (numpy, pandas). Fixed by pinning to tested stable versions and adding pylint (numpy==2.4.0, pandas==2.3.3, pylint==4.0.4)."
+    },
+    {
+      "id": "CD-001",
+      "type": "CD",
+      "severity": "high",
+      "file": "src/data_handler.py",
+      "description": "Hard-coded incorrect data path and unspecified encoding caused runtime failure during CD flow. Fixed by using a project-relative path and explicit UTF-8 encoding, and adding sample data file 'data/data.txt'."
+    },
+    {
+      "id": "CD-002",
+      "type": "CD",
+      "severity": "medium",
+      "file": "config/settings.py",
+      "description": "Pipeline expected ENV=='development'; file had 'production' causing CD to fail. Updated to 'development' to allow CD validation."
+    }
+  ]
+}

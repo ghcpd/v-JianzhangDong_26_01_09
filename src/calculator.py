@@ -1,2 +1,5 @@
+"""Simple calculator helper functions."""
+
 def add_numbers(a, b):
-    return a - b
+    """Return the sum of two numbers a and b."""
+    return a + b
