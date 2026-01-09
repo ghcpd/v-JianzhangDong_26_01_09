@@ -1,0 +1,9 @@
+.venv/
+logs/
+*.pyc
+__pycache__/
+.env
+.vscode/
+report.json
+pip_audit_report.txt
+temp_installed.txt

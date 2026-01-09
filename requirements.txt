@@ -1,2 +1,4 @@
-numpy>=1.26.0
-pandas>=2.1.0
+# Pinned to versions validated on Python 3.14.0
+numpy==2.4.0
+pandas==2.3.3
+pylint==4.0.4
