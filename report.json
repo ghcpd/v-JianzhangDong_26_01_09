@@ -1,0 +1,46 @@
+{
+  "problems": [
+    {
+      "id": "CI-001",
+      "type": "CI",
+      "severity": "high",
+      "file": "requirements.txt",
+      "description": "Dependencies were unpinned which risks non-reproducible builds; pinned stable versions were added and verified on Python 3.14"
+    },
+    {
+      "id": "CI-002",
+      "type": "CI",
+      "severity": "medium",
+      "file": "requirements.txt",
+      "description": "Linter (pylint) was not declared as a dependency causing CI to fail; added and pinned `pylint`"
+    },
+    {
+      "id": "CI-003",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/*",
+      "description": "Pylint reported missing docstrings and an unspecified-encoding warning; added module/function docstrings and specified file encoding to satisfy linter"
+    },
+    {
+      "id": "CI-004",
+      "type": "CI",
+      "severity": "high",
+      "file": "src/calculator.py",
+      "description": "Logical bug: `add_numbers` performed subtraction instead of addition; fixed to return the sum"
+    },
+    {
+      "id": "CD-001",
+      "type": "CD",
+      "severity": "high",
+      "file": "config/settings.py",
+      "description": "Deployment check expected `ENV=='development'` causing the CD pipeline to fail; set `ENV` to `development` for CI/CD runs"
+    },
+    {
+      "id": "CD-002",
+      "type": "CD",
+      "severity": "medium",
+      "file": "src/data_handler.py",
+      "description": "Hard-coded absolute path would fail in CI; updated to use a repository-relative path and made loading robust when file is missing"
+    }
+  ]
+}
