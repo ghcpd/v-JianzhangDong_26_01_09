@@ -1,0 +1,53 @@
+{
+  "problems": [
+    {
+      "id": "CI-001",
+      "type": "CI",
+      "severity": "high",
+      "file": "requirements.txt",
+      "description": "CI lint dependency 'pylint' was not listed causing the CI lint step to fail. Added and pinned pylint and its dependencies."
+    },
+    {
+      "id": "CI-002",
+      "type": "CI",
+      "severity": "high",
+      "file": "src/calculator.py",
+      "description": "Logic bug: add_numbers performed subtraction instead of addition. Fixed the implementation."
+    },
+    {
+      "id": "CI-003",
+      "type": "CI",
+      "severity": "medium",
+      "file": "src/utils.py, src/main.py, src/data_handler.py, src/calculator.py",
+      "description": "Multiple lint issues (missing module/function docstrings) and a greeting typo; added docstrings and corrected the greeting so pylint exits successfully."
+    },
+    {
+      "id": "CD-001",
+      "type": "CD",
+      "severity": "high",
+      "file": "src/data_handler.py",
+      "description": "Hard-coded invalid data path 'C:/wrong_path/data.txt' caused runtime failure in the CD pipeline. Switched to a repository-relative data file and added 'data/data.txt'."
+    },
+    {
+      "id": "CD-002",
+      "type": "CD",
+      "severity": "medium",
+      "file": "config/settings.py",
+      "description": "Deployment check expected ENV=='development' but settings used 'production'; changed to 'development' so the CD check passes."
+    },
+    {
+      "id": "CI-004",
+      "type": "CI",
+      "severity": "low",
+      "file": "requirements.txt",
+      "description": "Pinned all installed dependencies (including transitive ones) to exact versions compatible with Python 3.14 and recorded them in requirements.txt."
+    },
+    {
+      "id": "CD-003",
+      "type": "CD",
+      "severity": "low",
+      "file": ".gitignore",
+      "description": "Added .gitignore to prevent committing the created .venv/ and common Python artifacts."
+    }
+  ]
+}
