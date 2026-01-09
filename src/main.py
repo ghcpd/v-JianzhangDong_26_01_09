@@ -1,8 +1,12 @@
+"""Small demo entry point used by the CI/CD pipelines."""
+
 from utils import greet_user
 from calculator import add_numbers
 from data_handler import load_data
 
+
 def main():
+    """Run the demo: greet, compute a value, and load sample data."""
     name = "Alice"
     greet_user(name)
 
@@ -11,6 +15,7 @@ def main():
 
     data = load_data()
     print(f"Loaded {len(data)} items.")
+
 
 if __name__ == "__main__":
     main()
