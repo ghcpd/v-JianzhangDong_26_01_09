@@ -1,8 +1,11 @@
+"""Main module."""
+
 from utils import greet_user
 from calculator import add_numbers
 from data_handler import load_data
 
 def main():
+    """Main function."""
     name = "Alice"
     greet_user(name)
 
